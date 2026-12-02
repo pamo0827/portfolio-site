@@ -264,6 +264,10 @@ html[lang="en"] [data-l="ja"] { display: none !important; }
 
 .rows { list-style: none; }
 .rows li { display: flex; gap: 2ch; }
+.rows li.rows__group { display: block; margin-bottom: 0.75rem; }
+.sub { list-style: none; margin: 0; padding: 0 0 0 3ch; }
+.sub li { display: block !important; padding-left: 2ch; text-indent: -2ch; }
+.sub li::before { content: "o "; }
 .rows__date { flex: none; color: var(--ink); }
 
 /* --- Sidebar --------------------------------------------------------------- */
