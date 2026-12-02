@@ -149,6 +149,23 @@ html[lang="en"] [data-l="ja"] { display: none !important; }
 
 
 
+.copy-btn {
+    margin-left: 0.4rem;
+    padding: 0 0.4rem;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    background: none;
+    color: var(--link);
+    font: inherit;
+    font-size: 11px;
+    line-height: 1.6;
+    cursor: pointer;
+}
+.copy-btn:hover { border-color: var(--link); }
+.copy-btn__done,
+.copy-btn.is-done .copy-btn__idle { display: none; }
+.copy-btn.is-done .copy-btn__done { display: inline; }
+
 .updated {
     margin: 0.25rem 0 0 2px;
     font-size: 14px;

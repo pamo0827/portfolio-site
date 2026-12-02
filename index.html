@@ -43,6 +43,13 @@
 
                 <ul class="actions">
                     <li>
+                        <a href="mailto:contact@yoshikatsu.dev" class="action">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
+                            <span class="action__label"><span data-l="en">Mail</span><span data-l="ja">メール</span></span>
+                        </a>
+                        <span class="action__stat">contact@yoshikatsu.dev <button type="button" class="copy-btn" id="copyMail" data-copy="contact@yoshikatsu.dev"><span class="copy-btn__idle"><span data-l="en">Copy</span><span data-l="ja">コピー</span></span><span class="copy-btn__done"><span data-l="en">Copied</span><span data-l="ja">コピーしました</span></span></button></span>
+                    </li>
+                    <li>
                         <a href="https://twitter.com/Shiro3504" target="_blank" rel="noopener" class="action">
                             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
                             <span class="action__label">X</span>
@@ -132,6 +139,7 @@
 
    X:        <a href="https://twitter.com/Shiro3504" target="_blank" rel="noopener">@Shiro3504</a>
    GitHub:   <a href="https://github.com/pamo0827" target="_blank" rel="noopener">pamo0827</a>
+   EMail:    <a href="mailto:contact@yoshikatsu.dev">contact@yoshikatsu.dev</a>
    Note:     <a href="https://note.com/fair_aster792" target="_blank" rel="noopener">fair_aster792</a>
    URI:      <a href="https://www.yoshikatsu.dev/">https://www.yoshikatsu.dev/</a></pre>
 
@@ -152,7 +160,7 @@
                 </button>
                 <div class="tabs" role="tablist">
                     <button type="button" role="tab" id="tab-contents" aria-controls="panel-contents" aria-selected="true"><span data-l="en">Contents</span><span data-l="ja">目次</span></button>
-                    <button type="button" role="tab" id="tab-links" aria-controls="panel-links" aria-selected="false" tabindex="-1"><span data-l="en">Links</span><span data-l="ja">リンク</span> <span class="diamond">5</span></button>
+                    <button type="button" role="tab" id="tab-links" aria-controls="panel-links" aria-selected="false" tabindex="-1"><span data-l="en">Links</span><span data-l="ja">リンク</span> <span class="diamond">6</span></button>
                 </div>
                 <nav class="panel" id="panel-contents" role="tabpanel" aria-labelledby="tab-contents">
                     <ul class="toc">
@@ -165,6 +173,7 @@
                 </nav>
                 <nav class="panel" id="panel-links" role="tabpanel" aria-labelledby="tab-links" hidden>
                     <ul class="toc">
+                        <li><a href="mailto:contact@yoshikatsu.dev"><span data-l="en">Mail</span><span data-l="ja">メール</span> (contact@yoshikatsu.dev)</a></li>
                         <li><a href="https://twitter.com/Shiro3504" target="_blank" rel="noopener">X (Twitter)</a></li>
                         <li><a href="https://github.com/pamo0827" target="_blank" rel="noopener">GitHub</a></li>
                         <li><a href="https://note.com/fair_aster792" target="_blank" rel="noopener">Note</a></li>
@@ -237,6 +246,19 @@
             }
             window.addEventListener('scroll', spy, { passive: true });
             spy();
+
+            // メールアドレスのコピー
+            var copyBtn = document.getElementById('copyMail');
+            copyBtn.addEventListener('click', function () {
+                var text = copyBtn.getAttribute('data-copy');
+                var done = function () {
+                    copyBtn.classList.add('is-done');
+                    setTimeout(function () { copyBtn.classList.remove('is-done'); }, 1800);
+                };
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(done, function () {});
+                }
+            });
 
             // サイドバーの折りたたみ（デスクトップ）と開閉（スマホ）
             var side = document.getElementById('side');
